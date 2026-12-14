@@ -1,0 +1,629 @@
+
+/* WORLD TAEKWONDO DEMO WEBSITE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #071c38;
+  --blue: #0759a5;
+  --red: #df2638;
+  --gold: #e7b84b;
+  --light: #f4f7fb;
+  --white: #ffffff;
+  --text: #26364a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header {
+  min-height: 76px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 6%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 45px;
+  height: 45px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b9c9df;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navigation a {
+  font-size: 13px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.navigation a:hover {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 540px;
+  background:
+    linear-gradient(90deg, #06172f 5%, #06172fd9 48%, #06172f45),
+    url("https://images.unsplash.com/photo-1555597673-b21d5c935865?w=1800")
+    center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 75px);
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 500px;
+  color: #d8e3f1;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 23px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--red);
+  color: white;
+}
+
+.primary:hover {
+  background: #b7192a;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+.secondary:hover {
+  background: white;
+  color: var(--navy);
+}
+
+.hero-label {
+  position: absolute;
+  bottom: 20px;
+  right: 6%;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ddd;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  padding: 28px 6%;
+  box-shadow: 0 5px 25px #0000000b;
+  gap: 20px;
+}
+
+.stats div {
+  text-align: center;
+  border-right: 1px solid #ddd;
+}
+
+.stats div:last-child {
+  border: none;
+}
+
+.stats strong,
+.stats span {
+  display: block;
+}
+
+.stats strong {
+  color: var(--blue);
+  font-size: 19px;
+}
+
+.stats span {
+  font-size: 11px;
+  color: #777;
+}
+
+.section {
+  padding: 80px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 4vw, 38px);
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: #728096;
+  font-size: 14px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.about-grid img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.about-grid h3 {
+  color: var(--navy);
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.about-grid p {
+  margin-bottom: 15px;
+  color: #65758a;
+}
+
+.text-link {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.ethiopia-section,
+.rankings-section {
+  background: var(--light);
+}
+
+.ethiopia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ethiopia-card {
+  background: white;
+  padding: 32px 22px;
+  border-radius: 8px;
+  border-bottom: 4px solid var(--green, #159447);
+  text-align: center;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.flag {
+  font-size: 35px;
+}
+
+.ethiopia-card h3 {
+  color: var(--navy);
+  margin: 12px 0;
+}
+
+.ethiopia-card p {
+  font-size: 13px;
+  color: #778398;
+}
+
+.heading-row {
+  max-width: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.demo-label,
+.demo-note {
+  font-size: 11px;
+  color: #a26d12;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0000000c;
+}
+
+.news-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 20px;
+}
+
+.news-content small {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.news-content h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.news-content p {
+  font-size: 13px;
+  color: #758196;
+}
+
+.events-section {
+  background: var(--navy);
+  color: white;
+}
+
+.events-section h2 {
+  color: white;
+}
+
+.events-section .section-heading p {
+  color: #b9c9df;
+}
+
+.events-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.event-card {
+  background: #102c50;
+  border-left: 4px solid var(--gold);
+  border-radius: 5px;
+  padding: 22px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.event-date {
+  min-width: 70px;
+  text-align: center;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.event-card h3 {
+  font-size: 16px;
+}
+
+.event-card p {
+  font-size: 12px;
+  color: #b9c9df;
+}
+
+.athlete-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.athlete-card {
+  background: var(--light);
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 8px;
+}
+
+.athlete-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: white;
+  font-size: 35px;
+}
+
+.athlete-card h3 {
+  color: var(--navy);
+}
+
+.athlete-card p {
+  font-size: 12px;
+  color: #778398;
+}
+
+.ranking-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  border: 1px solid var(--blue);
+  padding: 10px 20px;
+  background: white;
+  color: var(--blue);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--blue);
+  color: white;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 450px;
+}
+
+th, td {
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+th {
+  background: var(--navy);
+  color: white;
+}
+
+.demo-note {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.cta {
+  background: linear-gradient(120deg, #0759a5, #071c38);
+  color: white;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.cta .eyebrow {
+  color: var(--gold);
+}
+
+.cta h2 {
+  font-size: 35px;
+  margin: 10px;
+}
+
+.cta p {
+  color: #d5dfed;
+  margin-bottom: 25px;
+}
+
+.footer {
+  background: #041225;
+  color: white;
+  padding: 45px 7% 20px;
+  text-align: center;
+}
+
+.footer-brand strong {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.footer-brand p {
+  font-size: 12px;
+  color: #b8c5d8;
+  margin: 10px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 25px 0;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.copyright {
+  border-top: 1px solid #ffffff20;
+  padding-top: 20px;
+  font-size: 11px;
+  color: #9aabc1;
+}
+
+@media (max-width: 900px) {
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 12px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navigation.open {
+    display: flex;
+  }
+
+  .navigation a {
+    font-size: 14px;
+    padding: 5px;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 55px 6%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats div:nth-child(2) {
+    border-right: none;
+  }
+
+  .about-grid,
+  .ethiopia-grid,
+  .news-grid,
+  .events-list,
+  .athlete-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 60px 6%;
+  }
+
+  .heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-grid img {
+    height: 250px;
+  }
+
+  .cta h2 {
+    font-size: 27px;
+  }
+}
