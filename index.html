@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ITF Taekwondo Management System</title>
+
+    <meta name="description"
+        content="ITF Taekwondo Club Management and Learning System">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <h2>ITF <span>TKD</span></h2>
+            <p>Management System</p>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="#students" class="nav-link">
+                Students
+            </a>
+
+            <a href="#registration" class="nav-link">
+                Registration
+            </a>
+
+            <a href="#payments" class="nav-link">
+                Payments
+            </a>
+
+            <a href="#attendance" class="nav-link">
+                Attendance
+            </a>
+
+            <a href="#belts" class="nav-link">
+                Belt Levels
+            </a>
+
+            <a href="#lessons" class="nav-link">
+                ITF Lessons
+            </a>
+
+            <a href="#patterns" class="nav-link">
+                Patterns (Tul)
+            </a>
+
+            <a href="#examinations" class="nav-link">
+                Examinations
+            </a>
+
+            <a href="#reports" class="nav-link">
+                Reports
+            </a>
+
+            <a href="#contact" class="nav-link">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>ITF Taekwondo</p>
+            <small>Discipline • Respect • Excellence</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button id="menuToggle" class="menu-toggle"
+                aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div>
+                <h3>ITF Management</h3>
+                <p>Club Administration Portal</p>
+            </div>
+
+            <div class="admin-profile">
+                <span class="admin-avatar">A</span>
+                <span>Administrator</span>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="welcome">
+                <h1>Welcome to ITF Taekwondo</h1>
+                <p>
+                    Manage students, training, payments
+                    and martial arts education.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h4>Total Students</h4>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Present Today</h4>
+                    <h2 id="presentStudents">0</h2>
+                    <p>Attendance records</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Total Payments</h4>
+                    <h2 id="totalPayments">0 ETB</h2>
+                    <p>Recorded payments</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Black Belts</h4>
+                    <h2 id="blackBelts">0</h2>
+                    <p>Black belt students</p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h2>Management Overview</h2>
+                <p>
+                    Use the navigation menu to manage
+                    your Taekwondo club.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENTS -->
+        <section id="students" class="page-section">
+
+            <div class="section-heading">
+                <h1>Student Management</h1>
+                <p>Manage registered Taekwondo students.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Belt</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="5">
+                                    No students registered yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION -->
+        <section id="registration" class="page-section">
+
+            <div class="section-heading">
+                <h1>Student Registration</h1>
+                <p>Register new ITF Taekwondo students.</p>
+            </div>
+
+            <div class="content-card">
+
+                <form id="registrationForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="studentName">
+                                Full Name
+                            </label>
+                            <input type="text" id="studentName"
+                                required placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentPhone">
+                                Phone Number
+                            </label>
+                            <input type="tel" id="studentPhone"
+                                required placeholder="Phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentEmail">
+                                Email
+                            </label>
+                            <input type="email" id="studentEmail"
+                                placeholder="Email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentAge">
+                                Age
+                            </label>
+                            <input type="number" id="studentAge"
+                                min="4" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentGender">
+                                Gender
+                            </label>
+                            <select id="studentGender" required>
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentBelt">
+                                Current Belt
+                            </label>
+                            <select id="studentBelt" required>
+                                <option value="White Belt">White Belt</option>
+                                <option value="Yellow Belt">Yellow Belt</option>
+                                <option value="Green Belt">Green Belt</option>
+                                <option value="Blue Belt">Blue Belt</option>
+                                <option value="Red Belt">Red Belt</option>
+                                <option value="Black Belt">Black Belt</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Register Student
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENTS -->
+        <section id="payments" class="page-section">
+
+            <div class="section-heading">
+                <h1>Payment Management</h1>
+                <p>Manage student fees and payment records.</p>
+            </div>
+
+            <div class="content-card">
+                <form id="paymentForm">
+
+                    <div class="form-group">
+                        <label for="paymentStudent">
+                            Student ID
+                        </label>
+                        <input type="text" id="paymentStudent"
+                            required placeholder="Student ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentType">
+                            Payment Type
+                        </label>
+                        <select id="paymentType" required>
+                            <option value="Registration">Registration Fee</option>
+                            <option value="Monthly">Monthly Fee</option>
+                            <option value="Examination">Examination Fee</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentAmount">
+                            Amount (ETB)
+                        </label>
+                        <input type="number" id="paymentAmount"
+                            min="1" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Record Payment
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page-section">
+
+            <div class="section-heading">
+                <h1>Attendance Management</h1>
+                <p>Record daily training attendance.</p>
+            </div>
+
+            <div class="content-card">
+                <form id="attendanceForm">
+
+                    <div class="form-group">
+                        <label for="attendanceStudent">
+                            Student ID
+                        </label>
+                        <input type="text" id="attendanceStudent"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendanceDate">
+                            Training Date
+                        </label>
+                        <input type="date" id="attendanceDate"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendanceStatus">
+                            Attendance Status
+                        </label>
+                        <select id="attendanceStatus">
+                            <option>Present</option>
+                            <option>Absent</option>
+                            <option>Late</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Save Attendance
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- BELT LEVELS -->
+        <section id="belts" class="page-section">
+
+            <div class="section-heading">
+                <h1>Belt Level Management</h1>
+                <p>Track student belt progression.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>ITF Belt Progression</h2>
+
+                <ul class="belt-list">
+                    <li>White Belt – 10th Kup</li>
+                    <li>Yellow Belt – 8th Kup</li>
+                    <li>Green Belt – 6th Kup</li>
+                    <li>Blue Belt – 4th Kup</li>
+                    <li>Red Belt – 2nd Kup</li>
+                    <li>Black Belt – 1st Dan and above</li>
+                </ul>
+
+                <p>
+                    Note: ITF grading includes intermediate
+                    colour-belt levels and degrees.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ITF LESSONS -->
+        <section id="lessons" class="page-section">
+
+            <div class="section-heading">
+                <h1>ITF Taekwondo Academy</h1>
+                <p>Technical lessons for students.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Basic Taekwondo Training</h2>
+
+                <ul>
+                    <li>Ready Stance</li>
+                    <li>Walking Stance</li>
+                    <li>L-stance</li>
+                    <li>Front Snap Kick</li>
+                    <li>Side Piercing Kick</li>
+                    <li>Turning Kick</li>
+                    <li>Back Piercing Kick</li>
+                    <li>Hand Techniques</li>
+                    <li>Blocking Techniques</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>Special Kicking Techniques</h2>
+
+                <ul>
+                    <li>Flying Front Kick</li>
+                    <li>Flying Side Kick</li>
+                    <li>Flying Turning Kick</li>
+                    <li>Flying Reverse Turning Kick</li>
+                </ul>
+            </div>
+
+        </section>
+
+
+        <!-- PATTERNS -->
+        <section id="patterns" class="page-section">
+
+            <div class="section-heading">
+                <h1>ITF Patterns (Tul)</h1>
+                <p>Learn ITF patterns step by step.</p>
+            </div>
+
+            <div class="content-card">
+
+                <h2>Colour Belt Patterns</h2>
+
+                <ol>
+                    <li>Chon-Ji</li>
+                    <li>Dan-Gun</li>
+                    <li>Do-San</li>
+                    <li>Won-Hyo</li>
+                    <li>Yul-Gok</li>
+                    <li>Joong-Gun</li>
+                    <li>Toi-Gye</li>
+                    <li>Hwa-Rang</li>
+                    <li>Choong-Moo</li>
+                </ol>
+
+                <p>
+                    Each pattern will have its own
+                    lesson, movement guide and assessment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXAMINATIONS -->
+        <section id="examinations" class="page-section">
+
+            <div class="section-heading">
+                <h1>Examinations and Grading</h1>
+                <p>Manage belt examinations and promotions.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Examination Records</h2>
+                <p>
+                    Examination scheduling, student assessment,
+                    grading results and promotion records
+                    will be managed here.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="page-section">
+
+            <div class="section-heading">
+                <h1>Reports</h1>
+                <p>Club performance and administration reports.</p>
+            </div>
+
+            <div class="content-card">
+                <ul>
+                    <li>Student reports</li>
+                    <li>Payment reports</li>
+                    <li>Attendance reports</li>
+                    <li>Belt progression reports</li>
+                    <li>Examination reports</li>
+                </ul>
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="page-section">
+
+            <div class="section-heading">
+                <h1>Contact Us</h1>
+                <p>Get in touch with ITF Taekwondo.</p>
+            </div>
+
+            <div class="content-card">
+
+                <h2>Contact Information</h2>
+
+                <p>Telegram: @freethinkerfirst</p>
+
+                <p>Phone: 0940616683</p>
+
+                <p>Email: Dkttubealish@gmail.com</p>
+
+                <p>
+                    TikTok:
+                    <a href="https://www.tiktok.com/@univarsalist"
+                        target="_blank" rel="noopener">
+                        @univarsalist
+                    </a>
+                </p>
+
+                <p>
+                    YouTube:
+                    <a href="https://www.youtube.com/@qarlam"
+                        target="_blank" rel="noopener">
+                        @qarlam
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>
+                © 2027 ITF Taekwondo Management System.
+                All Rights Reserved.
+            </p>
+
+            <p>Discipline • Respect • Excellence</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
